@@ -23,82 +23,87 @@
     --warn-bg: #fbe9b8; --warn-ink: #4f3a00;
   }
   * { box-sizing: border-box; border-radius: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+  /* 字級：使用者要求最小 24px。以原本最小的說明文字（12.5px）放大到 24px 為基準（約 1.92 倍），其餘同比例放大。 */
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   html, body { margin: 0; background-color: #f5f0e4 !important; color: #191919 !important; filter: none !important; -webkit-filter: none !important; }
   .card, select, .tip { background-color: #fffdf7 !important; }
   nav { background-color: #f5f0e4 !important; }
-  .forced { background: #fbe9b8 !important; color: #4f3a00 !important; border: 2px solid #b8860b; padding: 12px 16px; margin: 0 0 18px; font-size: 15px; }
+  .forced { background: #fbe9b8 !important; color: #4f3a00 !important; border: 2px solid #b8860b; padding: 18px 24px; margin: 0 0 24px; font-size: 29px; }
   body.viz-root {
     background: var(--page); color: var(--text-primary);
     font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    font-size: 15px; line-height: 1.55;
+    font-size: 29px; line-height: 1.5;
   }
-  main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
-  h1 { font-size: 24px; margin: 0 0 4px; font-weight: 650; }
-  h2 { font-size: 19px; margin: 48px 0 4px; font-weight: 650; }
-  h3 { font-size: 15px; margin: 26px 0 8px; font-weight: 650; }
-  p { margin: 6px 0; }
+  main { max-width: 1840px; margin: 0 auto; padding: 36px 36px 96px; }
+  h1 { font-size: 46px; margin: 0 0 8px; font-weight: 650; line-height: 1.25; }
+  h2 { font-size: 36px; margin: 84px 0 10px; font-weight: 650; line-height: 1.3; }
+  h3 { font-size: 30px; margin: 44px 0 14px; font-weight: 650; line-height: 1.35; }
+  p { margin: 10px 0; }
   a { color: inherit; }
-  .sub, .lede { color: var(--text-secondary); margin: 0 0 12px; }
-  .lede { max-width: 78ch; }
-  .tag { display: inline-block; border: 1px solid var(--axis); padding: 1px 8px; font-size: 12.5px; color: var(--text-secondary); margin-left: 8px; vertical-align: 3px; }
-  nav { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--axis); margin: 16px -20px 0; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; }
+  .sub, .lede { color: var(--text-secondary); margin: 0 0 18px; }
+  .tag { display: inline-block; border: 1px solid var(--axis); padding: 2px 14px; font-size: 24px; color: var(--text-secondary); margin-left: 14px; vertical-align: 6px; font-weight: 400; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--axis); margin: 22px -36px 0; padding: 14px 36px; display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 8px 34px; font-size: 26px; }
   nav a { text-decoration: none; color: var(--text-secondary); }
   nav a:hover { color: var(--text-primary); text-decoration: underline; }
-  .grid { display: grid; gap: 14px; }
-  .cols-4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-  .cols-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
-  .card { background: var(--surface-1); border: 1px solid var(--border); padding: 16px 18px; min-width: 0; }
-  .kpi .when { font-size: 12.5px; color: var(--text-secondary); }
-  .kpi .what { font-weight: 650; margin: 2px 0 6px; }
-  .kpi .state { font-size: 13.5px; }
-  .kpi a { font-size: 13px; color: var(--text-secondary); }
-  .tile .label { color: var(--text-secondary); font-size: 13px; }
-  .tile .value { font-size: 30px; font-weight: 650; line-height: 1.25; margin-top: 2px; }
-  .tile .delta { font-size: 13px; margin-top: 4px; color: var(--text-secondary); }
+  .grid { display: grid; gap: 22px; }
+  .cols-4 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .cols-kpi { grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); }
+  .cols-wide { grid-template-columns: repeat(auto-fit, minmax(880px, 1fr)); }
+  .cols-2 { grid-template-columns: repeat(auto-fit, minmax(680px, 1fr)); }
+  .card { background: var(--surface-1); border: 1px solid var(--border); padding: 24px 28px; min-width: 0; }
+  .kpi .when { font-size: 24px; color: var(--text-secondary); }
+  .kpi .what { font-weight: 650; margin: 4px 0 10px; line-height: 1.4; }
+  .kpi .state { font-size: 26px; }
+  .kpi a { font-size: 25px; color: var(--text-secondary); }
+  .tile .label { color: var(--text-secondary); font-size: 25px; }
+  .tile .value { font-size: 58px; font-weight: 650; line-height: 1.2; margin-top: 4px; }
+  .tile .delta { font-size: 25px; margin-top: 6px; color: var(--text-secondary); }
   .tile .delta b { font-weight: 600; }
   .up { color: var(--up); } .down { color: var(--down); }
-  .meter { height: 8px; background: var(--track); margin: 10px 0 4px; }
+  .meter { height: 14px; background: var(--track); margin: 16px 0 8px; }
   .meter > i { display: block; height: 100%; background: var(--series-1); }
-  .small { font-size: 12.5px; color: var(--text-secondary); }
+  .small { font-size: 24px; color: var(--text-secondary); }
   figure { margin: 0; position: relative; }
   figcaption { font-weight: 600; margin-bottom: 2px; }
-  .figsub { color: var(--text-secondary); font-size: 12.5px; margin-bottom: 6px; }
+  .figsub { color: var(--text-secondary); font-size: 24px; margin-bottom: 10px; }
+  .plot { width: 100%; min-height: 40px; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
-  svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
-  svg .endlabel { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
-  .tip { position: absolute; pointer-events: none; display: none; z-index: 2; background: var(--surface-1); border: 1px solid var(--axis); padding: 6px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.14); white-space: nowrap; }
-  .tip .v { font-weight: 650; font-size: 14px; color: var(--text-primary); }
+  svg text { fill: var(--text-secondary); font-size: 24px; font-variant-numeric: tabular-nums; }
+  svg .endlabel { fill: var(--text-primary); font-size: 25px; font-weight: 600; }
+  .tip { position: absolute; pointer-events: none; display: none; z-index: 2; background: var(--surface-1); border: 1px solid var(--axis); padding: 10px 16px; font-size: 24px; box-shadow: 0 4px 14px rgba(0,0,0,.14); white-space: nowrap; }
+  .tip .v { font-weight: 650; font-size: 27px; color: var(--text-primary); }
   .tip .k { color: var(--text-secondary); }
-  .tablewrap { overflow-x: auto; padding: 6px 12px; }
-  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
-  th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; vertical-align: middle; }
+  /* 表格：文字欄可以換行並吃掉剩餘寬度，數字欄只占內容所需的寬度，不留大片空白 */
+  .tablewrap { overflow-x: auto; padding: 8px 18px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 27px; }
+  th, td { padding: 13px 18px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; vertical-align: middle; }
   th:first-child, td:first-child, th.l, td.l { text-align: left; }
-  td.wrap { white-space: normal; min-width: 240px; }
-  #decisionTable td.wrap { min-width: 150px; }
-  thead th { color: var(--text-secondary); font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--axis); }
+  td.wrap { white-space: normal; min-width: 300px; overflow-wrap: anywhere; }
+  #decisionTable td.wrap { min-width: 260px; }
+  td.wrapS { white-space: normal; min-width: 170px; }
+  thead th { color: var(--text-secondary); font-weight: 600; font-size: 25px; border-bottom: 1px solid var(--axis); white-space: normal; vertical-align: bottom; line-height: 1.3; }
   tbody tr:last-child td { border-bottom: 0; }
-  td small { color: var(--text-secondary); margin-left: 6px; }
+  td small { color: var(--text-secondary); margin-left: 10px; font-size: 24px; }
   .muted { color: var(--text-secondary); }
-  .barcell { min-width: 200px; }
-  .barcell .row { display: flex; align-items: center; gap: 8px; }
-  .barcell .bar { flex: 1; height: 10px; background: transparent; }
+  .barcell { min-width: 260px; width: 40%; }
+  .barcell .row { display: flex; align-items: center; gap: 16px; }
+  .barcell .bar { flex: 1; height: 20px; background: transparent; }
   .barcell .bar > i { display: block; height: 100%; background: var(--series-1); }
-  .barcell .num { width: 56px; text-align: right; }
-  .notice { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; margin: 12px 0; font-size: 14px; }
-  ul.findings { margin: 8px 0 0; padding-left: 20px; }
-  ul.findings li { margin: 4px 0; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 10px 0 14px; font-size: 14px; }
-  select { font: inherit; padding: 3px 6px; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--axis); }
-  details { margin-top: 10px; }
-  summary { cursor: pointer; color: var(--text-secondary); font-size: 13.5px; }
-  .heat td.cell { text-align: center; min-width: 96px; }
+  .barcell .num { width: 118px; text-align: right; }
+  .notice { background: var(--warn-bg); color: var(--warn-ink); padding: 18px 24px; margin: 20px 0; font-size: 27px; }
+  ul.findings { margin: 12px 0 0; padding-left: 40px; }
+  ul.findings li { margin: 8px 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: center; margin: 16px 0 22px; font-size: 27px; }
+  select { font: inherit; padding: 6px 12px; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--axis); }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--text-secondary); font-size: 26px; }
+  .heat td.cell { text-align: center; min-width: 200px; }
   .heat td.cell b { display: block; font-weight: 600; }
-  .heat td.cell span { font-size: 12px; color: var(--text-secondary); }
+  .heat td.cell span { font-size: 24px; color: var(--text-secondary); }
   .heat td.cell.dark b, .heat td.cell.dark span { color: #ffffff; }
-  footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 36px; }
+  footer { color: var(--text-secondary); font-size: 24px; margin-top: 56px; }
   .error { color: var(--down); }
-  @media (max-width: 520px) { .cols-2 { grid-template-columns: 1fr; } main { padding: 20px 14px 48px; } nav { margin: 14px -14px 0; padding: 8px 14px; } }
+  @media (max-width: 900px) { .cols-2, .cols-4, .cols-kpi, .cols-wide { grid-template-columns: 1fr; } main { padding: 22px 16px 64px; } nav { margin: 18px -16px 0; padding: 12px 16px; } td.wrap, #decisionTable td.wrap { min-width: 260px; } .barcell { min-width: 260px; } }
 </style>
 </head>
 <body class="viz-root">
@@ -133,6 +138,8 @@
   <h3>預測：照目前的步調，2027 年底會到哪裡</h3>
   <p class="small" id="forecastLede"></p>
   <div class="card tablewrap"><table id="forecastTable"></table></div>
+  <h3 id="mapeHead">三種預測方法的誤差（MAPE，越小越準）</h3>
+  <div class="card tablewrap"><table id="mapeTable"></table></div>
 
 
 
@@ -150,7 +157,7 @@
 </main>
 
 <script>
-const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [{"label": "25Q4", "snapshot": "2025-12-25"}, {"label": "26Q1", "snapshot": "2026-04-04"}, {"label": "26Q2", "snapshot": "2026-07-09"}, {"label": "26Q3", "snapshot": "2026-10-03"}, {"label": "26Q4", "snapshot": "2026-12-21"}, {"label": "27Q1", "snapshot": null}, {"label": "27Q2", "snapshot": null}, {"label": "27Q3", "snapshot": null}, {"label": "27Q4", "snapshot": null}], "latest_snapshot": {"label": "26Q4", "date": "2026-12-21"}, "platforms": [{"name": "News X"}, {"name": "Twitter En"}, {"name": "LinkedIn"}, {"name": "Twitter JP"}], "watch": [], "followers": {"News X": {"25Q4": 270.0, "26Q1": 1070.0, "26Q2": 2592.0, "26Q3": 3378.0, "26Q4": 4286.0}, "Twitter En": {"25Q4": 13507.0, "26Q1": 15615.0, "26Q2": 20688.0, "26Q3": 23202.0, "26Q4": 27007.0}, "LinkedIn": {"25Q4": 12641.0, "26Q1": 14609.0, "26Q2": 16322.0, "26Q3": 17939.0, "26Q4": 19990.0}, "Twitter JP": {"25Q4": 1731.0, "26Q2": 2389.0, "26Q4": 2470.0}}, "forecast": [{"platform": "News X", "n": 5, "horizon": "27Q4", "forecast": 8523.2, "methods": {"移動平均（n=2）": 0.5010073559352294, "指數平滑（α=0.5）": 0.5581126305562871, "線性趨勢": 0.13765618591484538}, "gapless": true, "slope": 1034.0, "r2": 0.9878097851667365, "p": 0.0005733260370924998}, {"platform": "Twitter En", "n": 5, "horizon": "27Q4", "forecast": 40756.0, "methods": {"移動平均（n=2）": 0.23375670482634395, "指數平滑（α=0.5）": 0.26023348359560655, "線性趨勢": 0.058786865093759216}, "gapless": true, "slope": 3458.7, "r2": 0.9869208513745821, "p": 0.0006373394441503259}, {"platform": "LinkedIn", "n": 5, "horizon": "27Q4", "forecast": 27117.0, "methods": {"移動平均（n=2）": 0.14872252219224955, "指數平滑（α=0.5）": 0.1691077364003347, "線性趨勢": 0.013660459618985307}, "gapless": true, "slope": 1802.8, "r2": 0.9984704337915438, "p": 2.540040766983643e-05}, {"platform": "Twitter JP", "n": 3, "horizon": "27Q4", "forecast": 3305.1666666666665, "methods": null, "gapless": false, "slope": 184.75, "r2": 0.8311112711866127, "p": 0.2696133467557648}], "forecast_settings": {"ma_window": 2, "es_alpha": 0.5}, "scorecard": [{"perspective": "財務", "kind": "落後", "kpi": "導流與商業效益", "definition": "連結點擊數（把人帶回官網的量）", "criterion": true, "values": []}, {"perspective": "顧客", "kind": "領先", "kpi": "受眾成長", "definition": "追蹤數成長率（26Q4 對 26Q2）", "criterion": true, "values": ["News X +65.4%", "Twitter En +30.5%", "LinkedIn +22.5%", "Twitter JP +3.4%"]}, {"perspective": "顧客", "kind": "領先", "kpi": "互動表現", "definition": "互動率＝公開互動 ÷ 曝光", "criterion": true, "values": []}, {"perspective": "內部流程", "kind": "領先", "kpi": "投入成本", "definition": "每週投入時數（越低越好）", "criterion": true, "values": []}, {"perspective": "內部流程", "kind": "領先", "kpi": "圖片貼文占比", "definition": "配圖貼文 ÷ 全部貼文（檢定顯示格式有鑑別力）", "criterion": false, "values": ["News X 41%（583 / 1431 則）"]}, {"perspective": "學習與成長", "kind": "領先", "kpi": "策略契合度", "definition": "1–5 分，與主管討論後的共識", "criterion": true, "values": []}, {"perspective": "學習與成長", "kind": "領先", "kpi": "選題與分發準則的驗證", "definition": "每季用檢定檢視一次題材與格式的成效，據以修訂準則", "criterion": false, "values": ["已用 News X 1431 則貼文驗證 1 次"]}], "decisions": [{"decision": "重點貼文要不要配圖", "method": "卡方檢定、先 F 再 T", "evidence": "進入高成效的比例：圖片 52.7%、影片 15.0%、純文字／連結 5.6%（卡方 p \u003c 0.001）。", "status": "現在可以做", "next": "重點題材優先配圖；2027 年刻意讓同類題材用不同格式發，確認是不是圖片本身的效果。"}, {"decision": "哪些題材多做、哪些少做或換包裝", "method": "卡方檢定", "evidence": "進入高成效的比例：記憶體 37.4%、晶圓代工與設備 26.8%、AI 晶片與伺服器 21.3%；最低是未歸類 8.5%（卡方 p \u003c 0.001）。題材是關鍵字自動歸類，屬粗略分類。", "status": "現在可以做", "next": "高成效比例高的題材排進固定欄位；偏低的題材改用圖表或換切角再觀察一季。"}, {"decision": "發文時段怎麼排", "method": "卡方檢定", "evidence": "進入高成效的比例：上午（6–11 時） 29.6%、下午（12–17 時） 26.3%、晚上與凌晨（18–5 時） 9.3%（卡方 p \u003c 0.001）。", "status": "初步，待補資料", "next": "重點貼文排在表現較好的時段；時段可能和題材、格式綁在一起，先小範圍試。"}, {"decision": "要不要依星期幾排程", "method": "卡方檢定", "evidence": "星期幾和是否高成效無關（卡方 p = 0.319）。", "status": "現在可以做", "next": "不必依星期幾排程，這個變數不用列入 KPI。"}, {"decision": "發文前先估這則會不會是高成效貼文", "method": "邏輯斯迴歸（看測試集的 recall）", "evidence": "用格式與題材預測，測試集 430 則：recall 69%（真正的高成效貼文抓到的比例）、precision 20%（預測會紅的貼文裡真的紅的比例）。", "status": "初步，待補資料", "next": "可以當排程時的提醒，但誤報多；加入更多特徵（例如完整內文、是否附數據圖）再評估。"}], "content": [{"n": 1431, "n_total": 1518, "from": "2025-11-26", "to": "2026-12-11", "capture": "2026-12-18", "with_er": false, "format": {"groups": [{"name": "圖片", "n": 583, "median_views": 4433.0, "median_rel": 2.2793076317859953, "q1_rel": 1.1285204555670894, "q3_rel": 4.0488315709336415}, {"name": "影片", "n": 40, "median_views": 1915.5, "median_rel": 0.9511876982275009, "q1_rel": 0.7554321478574763, "q3_rel": 1.2857594672978199}, {"name": "純文字／連結", "n": 808, "median_views": 1813.0, "median_rel": 0.8935112600650807, "q1_rel": 0.7973400258756387, "q3_rel": 1.0172745715676088}], "kw_rel": {"h": 451.287621821694, "df": 2, "p": 1.0095737404079082e-98, "epsilon2": 0.31558574952566015, "n": 1431, "groups": ["純文字／連結", "圖片", "影片"], "significant": true}, "pairs_rel": [{"a": "純文字／連結", "b": "圖片", "p": 9.343169613356927e-100, "p_adj": 2.802950884007078e-99, "superiority": 0.1673042304230423, "n_a": 808, "n_b": 583, "significant": true}, {"a": "純文字／連結", "b": "影片", "p": 0.43948407643254467, "p_adj": 0.43948407643254467, "superiority": 0.46381497524752474, "n_a": 808, "n_b": 40, "significant": false}, {"a": "圖片", "b": "影片", "p": 1.3033925855614774e-08, "p_adj": 2.606785171122955e-08, "superiority": 0.7685034305317324, "n_a": 583, "n_b": 40, "significant": true}]}, "top_posts": [{"posted": "2026-11-12", "text": "#NVIDIA’s board is working with an outside firm to find Jensen Huang’s…", "url": "https://x.com/NEWS2082680/status/2120765031965180117", "views": 181015, "rel_views": 85.38443396226415, "topic": "AI 晶片與伺服器", "format": "圖片"}, {"posted": "2026-09-10", "text": "📉 Murata MLCC cuts hit 9 series, incl. automotive. Fukui Murata, FY20…", "url": "https://x.com/NEWS2082680/status/2097912957607014432", "views": 138631, "rel_views": 71.27557840616967, "topic": "功率、車用與被動元件", "format": "圖片"}, {"posted": "2025-12-05", "text": "📈 Memory crunch alert! #Dell reportedly to hike prices 15-20% as soon…", "url": "https://x.com/NEWS2082680/status/1996855725537284274", "views": 86726, "rel_views": 69.32533972821743, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-04-16", "text": "🚀 #TSMC sees margins pushing even higher in 2Q26, set to hit another…", "url": "https://x.com/NEWS2082680/status/2044671970143621603", "views": 81050, "rel_views": 42.016588906169, "topic": "晶圓代工與設備", "format": "圖片"}, {"posted": "2026-02-09", "text": "📢 #Samsung bounces back! Reportedly first to ship #HBM4 post-Lunar Ne…", "url": "https://x.com/NEWS2082680/status/2020710122608271764", "views": 63458, "rel_views": 38.81223241590214, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-01-12", "text": "📈 Memory price surge hits downstream! #Powertech, #Micron’s key OSAT…", "url": "https://x.com/NEWS2082680/status/2010554509773463747", "views": 62713, "rel_views": 49.34146341463415, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-05-15", "text": "🚨 Japan’s power semiconductor integration still a long way to go? #Ro…", "url": "https://x.com/NEWS2082680/status/2055091824260468812", "views": 54213, "rel_views": 23.767207365190707, "topic": "功率、車用與被動元件", "format": "圖片"}, {"posted": "2026-06-25", "text": "🚀 Memory giants are banking on long-term customer demand. #Micron say…", "url": "https://x.com/NEWS2082680/status/2070070210078605421", "views": 53057, "rel_views": 21.60301302931596, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-04-09", "text": "🤝 Memory–big tech collaboration is entering a new phase. Following Mi…", "url": "https://x.com/NEWS2082680/status/2042090949652967800", "views": 51342, "rel_views": 26.615863141524105, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-08-31", "text": "📈 #CXMT’s first post-IPO earnings show a sharp turnaround: tight DRAM…", "url": "https://x.com/NEWS2082680/status/2094274094590251413", "views": 50734, "rel_views": 24.234057797946022, "topic": "記憶體", "format": "圖片"}], "topic": {"groups": [{"name": "記憶體", "n": 414, "median_views": 2499.5, "median_rel": 1.2655908037918737, "q1_rel": 0.9380084452686123, "q3_rel": 3.6498494817421143}, {"name": "晶圓代工與設備", "n": 287, "median_views": 2129.0, "median_rel": 1.0201918223119637, "q1_rel": 0.8487423674180729, "q3_rel": 2.3263130713748255}, {"name": "AI 晶片與伺服器", "n": 272, "median_views": 2004.0, "median_rel": 0.973758374634618, "q1_rel": 0.8223527740909069, "q3_rel": 1.8841613294097284}, {"name": "先進封裝與矽光子", "n": 109, "median_views": 2040.0, "median_rel": 0.9590461378952825, "q1_rel": 0.8426080726056843, "q3_rel": 1.5207654723127035}, {"name": "功率、車用與被動元件", "n": 60, "median_views": 1864.5, "median_rel": 0.9095348989987985, "q1_rel": 0.8101849012994977, "q3_rel": 1.1925541814105718}, {"name": "未歸類", "n": 82, "median_views": 1787.0, "median_rel": 0.889240506329114, "q1_rel": 0.7407015718982976, "q3_rel": 1.0668672639422552}, {"name": "政策與地緣", "n": 125, "median_views": 1833.0, "median_rel": 0.8889419632194889, "q1_rel": 0.771382893685052, "q3_rel": 1.1366720516962843}, {"name": "消費電子與顯示", "n": 82, "median_views": 1803.0, "median_rel": 0.861319250489488, "q1_rel": 0.7398474360387188, "q3_rel": 1.0724444633069798}], "kw_rel": {"h": 129.245858358514, "df": 7, "p": 9.033816770979247e-25, "epsilon2": 0.09038171913182796, "n": 1431, "groups": ["記憶體", "晶圓代工與設備", "AI 晶片與伺服器", "政策與地緣", "先進封裝與矽光子", "未歸類", "消費電子與顯示", "功率、車用與被動元件"], "significant": true}, "rest_rel": [{"name": "記憶體", "p": 1.2343381476195941e-21, "p_adj": 9.874705180956753e-21, "superiority": 0.6608643400358163, "significant": true}, {"name": "晶圓代工與設備", "p": 0.2325254137245107, "p_adj": 0.4650508274490214, "superiority": 0.5227622986769328, "significant": false}, {"name": "AI 晶片與伺服器", "p": 0.03154854591384065, "p_adj": 0.11162078787340704, "superiority": 0.4581662690960767, "significant": false}, {"name": "政策與地緣", "p": 4.611928624913037e-06, "p_adj": 3.2283500374391256e-05, "superiority": 0.3761225114854518, "significant": true}, {"name": "先進封裝與矽光子", "p": 0.37503782704628735, "p_adj": 0.4650508274490214, "superiority": 0.47446876431317575, "significant": false}, {"name": "未歸類", "p": 4.8319183827984084e-06, "p_adj": 3.2283500374391256e-05, "superiority": 0.34983004574300747, "significant": true}, {"name": "消費電子與顯示", "p": 5.7731604114281915e-05, "p_adj": 0.00028865802057140955, "superiority": 0.3678967256685169, "significant": true}, {"name": "功率、車用與被動元件", "p": 0.02790519696835176, "p_adj": 0.11162078787340704, "superiority": 0.4162533430585947, "significant": false}]}, "cross": {"topics": ["記憶體", "晶圓代工與設備", "AI 晶片與伺服器", "政策與地緣", "先進封裝與矽光子", "未歸類", "消費電子與顯示", "功率、車用與被動元件"], "formats": ["純文字／連結", "圖片", "影片"], "cells": [{"topic": "記憶體", "format": "純文字／連結", "n": 209, "median_rel": 0.9516709511568123}, {"topic": "記憶體", "format": "圖片", "n": 198, "median_rel": 3.4235819836491395}, {"topic": "記憶體", "format": "影片", "n": 7, "median_rel": null}, {"topic": "晶圓代工與設備", "format": "純文字／連結", "n": 148, "median_rel": 0.8754536942224049}, {"topic": "晶圓代工與設備", "format": "圖片", "n": 130, "median_rel": 2.2465371411185857}, {"topic": "晶圓代工與設備", "format": "影片", "n": 9, "median_rel": null}, {"topic": "AI 晶片與伺服器", "format": "純文字／連結", "n": 128, "median_rel": 0.8727990621256472}, {"topic": "AI 晶片與伺服器", "format": "圖片", "n": 130, "median_rel": 1.5826043222483008}, {"topic": "AI 晶片與伺服器", "format": "影片", "n": 14, "median_rel": 0.8816037735849056}, {"topic": "政策與地緣", "format": "純文字／連結", "n": 96, "median_rel": 0.8543026166528417}, {"topic": "政策與地緣", "format": "圖片", "n": 29, "median_rel": 1.7449725776965266}, {"topic": "政策與地緣", "format": "影片", "n": 0, "median_rel": null}, {"topic": "先進封裝與矽光子", "format": "純文字／連結", "n": 68, "median_rel": 0.9025943396226415}, {"topic": "先進封裝與矽光子", "format": "圖片", "n": 38, "median_rel": 2.069499312039973}, {"topic": "先進封裝與矽光子", "format": "影片", "n": 3, "median_rel": null}, {"topic": "未歸類", "format": "純文字／連結", "n": 52, "median_rel": 0.8451177603374229}, {"topic": "未歸類", "format": "圖片", "n": 26, "median_rel": 1.0956507814806702}, {"topic": "未歸類", "format": "影片", "n": 4, "median_rel": null}, {"topic": "消費電子與顯示", "format": "純文字／連結", "n": 63, "median_rel": 0.8344877000238834}, {"topic": "消費電子與顯示", "format": "圖片", "n": 19, "median_rel": 2.041566746602718}, {"topic": "消費電子與顯示", "format": "影片", "n": 0, "median_rel": null}, {"topic": "功率、車用與被動元件", "format": "純文字／連結", "n": 44, "median_rel": 0.9006114234805149}, {"topic": "功率、車用與被動元件", "format": "圖片", "n": 13, "median_rel": 1.1408339889850512}, {"topic": "功率、車用與被動元件", "format": "影片", "n": 3, "median_rel": null}]}, "within": {"a": "純文字／連結", "b": "圖片", "rows": [{"topic": "記憶體", "n_a": 209, "n_b": 198, "median_a": 0.9516709511568123, "median_b": 3.4235819836491395, "superiority": 0.09844860084094534, "p": 1.381195086337984e-44, "p_adj": 9.668365604365888e-44, "significant": true}, {"topic": "晶圓代工與設備", "n_a": 148, "n_b": 130, "median_a": 0.8754536942224049, "median_b": 2.2465371411185857, "superiority": 0.14207380457380459, "p": 7.36953310103944e-25, "p_adj": 4.421719860623664e-24, "significant": true}, {"topic": "AI 晶片與伺服器", "n_a": 128, "n_b": 130, "median_a": 0.8727990621256472, "median_b": 1.5826043222483008, "superiority": 0.19501201923076922, "p": 2.5062651467174727e-17, "p_adj": 1.2531325733587363e-16, "significant": true}, {"topic": "政策與地緣", "n_a": 96, "n_b": 29, "median_a": 0.8543026166528417, "median_b": 1.7449725776965266, "superiority": 0.23204022988505746, "p": 1.2986828402766327e-05, "p_adj": 3.896048520829898e-05, "significant": true}, {"topic": "先進封裝與矽光子", "n_a": 68, "n_b": 38, "median_a": 0.9025943396226415, "median_b": 2.069499312039973, "superiority": 0.21768575851393188, "p": 1.5657802278227842e-06, "p_adj": 6.263120911291137e-06, "significant": true}, {"topic": "未歸類", "n_a": 52, "n_b": 26, "median_a": 0.8451177603374229, "median_b": 1.0956507814806702, "superiority": 0.3010355029585799, "p": 0.004427390240669334, "p_adj": 0.004427390240669334, "significant": true}, {"topic": "消費電子與顯示", "n_a": 63, "n_b": 19, "median_a": 0.8344877000238834, "median_b": 2.041566746602718, "superiority": 0.24477861319966582, "p": 0.0008022927837599521, "p_adj": 0.0016045855675199043, "significant": true}]}, "other_share": 0.0573025856044724, "platform": "News X", "account": "@NEWS2082680", "kinds": ["貼文"], "course": {"kpi": {"threshold": 2.1113485737259685, "high_share": 0.2501747030048917, "variables": [{"name": "格式", "categories": [{"name": "圖片", "n": 583, "high": 307, "share": 0.5265866209262435}, {"name": "影片", "n": 40, "high": 6, "share": 0.15}, {"name": "純文字／連結", "n": 808, "high": 45, "share": 0.055693069306930694}], "test": {"chi2": 402.50981075070627, "df": 2, "p": 3.945528088682327e-88, "min_expected": 10.006988120195667}, "is_kpi": true}, {"name": "題材", "categories": [{"name": "記憶體", "n": 414, "high": 155, "share": 0.3743961352657005}, {"name": "晶圓代工與設備", "n": 287, "high": 77, "share": 0.2682926829268293}, {"name": "AI 晶片與伺服器", "n": 272, "high": 58, "share": 0.21323529411764705}, {"name": "先進封裝與矽光子", "n": 109, "high": 23, "share": 0.21100917431192662}, {"name": "消費電子與顯示", "n": 82, "high": 13, "share": 0.15853658536585366}, {"name": "功率、車用與被動元件", "n": 60, "high": 9, "share": 0.15}, {"name": "政策與地緣", "n": 125, "high": 16, "share": 0.128}, {"name": "未歸類", "n": 82, "high": 7, "share": 0.08536585365853659}], "test": {"chi2": 66.12807552381489, "df": 7, "p": 8.919549183367556e-12, "min_expected": 15.0104821802935}, "is_kpi": true}, {"name": "發文時段", "categories": [{"name": "上午（6–11 時）", "n": 550, "high": 163, "share": 0.2963636363636364}, {"name": "下午（12–17 時）", "n": 665, "high": 175, "share": 0.2631578947368421}, {"name": "晚上與凌晨（18–5 時）", "n": 216, "high": 20, "share": 0.09259259259259259}], "test": {"chi2": 35.44595896746858, "df": 2, "p": 2.009128930477001e-08, "min_expected": 54.0377358490566}, "is_kpi": true}, {"name": "星期", "categories": [{"name": "週一", "n": 262, "high": 78, "share": 0.29770992366412213}, {"name": "週三", "n": 275, "high": 69, "share": 0.2509090909090909}, {"name": "週二", "n": 297, "high": 73, "share": 0.24579124579124578}, {"name": "週四", "n": 302, "high": 73, "share": 0.24172185430463577}, {"name": "週五", "n": 266, "high": 61, "share": 0.22932330827067668}, {"name": "週末", "n": 29, "high": 4, "share": 0.13793103448275862}], "test": {"chi2": 5.866387378755246, "df": 5, "p": 0.319437912733203, "min_expected": 7.255066387141859}, "is_kpi": false}]}, "two_group": {"a": "圖片", "b": "純文字／連結", "metrics": [{"metric": "相對瀏覽", "n_a": 583, "n_b": 808, "var": {"ratio": 33.15598360680587, "f": 33.15598360680587, "df1": 582, "df2": 807, "p": 0.0, "equal_var": false}, "t": {"mean_a": 4.226990002605929, "mean_b": 1.1532384396355673, "diff": 3.0737515629703616, "t": 9.976621598823224, "df": 607.3989337134832, "p": 8.252917111977409e-22, "ci_low": 2.468689943024123, "ci_high": 3.6788131829166, "equal_var": false, "significant": true}, "is_kpi": true}]}, "logit": {"threshold": 2.686850152905199, "n_train": 1001, "n_test": 430, "train_to": "2026-10-05", "baseline": {"format": "純文字／連結", "topic": "未歸類"}, "converged": true, "coefficients": [{"name": "截距", "beta": -3.6144871442548268, "p": 1.2076277524304564e-13, "significant": true}, {"name": "格式：圖片", "beta": 3.1660882062566325, "p": 1.2572640572430954e-53, "significant": true}, {"name": "題材：AI 晶片與伺服器", "beta": 0.286228083324407, "p": 0.584466746081544, "significant": false}, {"name": "題材：先進封裝與矽光子", "beta": 0.56981435457417, "p": 0.3255498836807088, "significant": false}, {"name": "題材：功率、車用與被動元件", "beta": 0.7153327854766084, "p": 0.30720718656964396, "significant": false}, {"name": "題材：政策與地緣", "beta": 0.5844629250590068, "p": 0.32489126088268117, "significant": false}, {"name": "題材：晶圓代工與設備", "beta": 0.668882337137948, "p": 0.18222011029658158, "significant": false}, {"name": "題材：消費電子與顯示", "beta": 0.49892172079409375, "p": 0.4282719613464234, "significant": false}, {"name": "題材：記憶體", "beta": 1.486299169794224, "p": 0.0022605494645235313, "significant": true}], "confusion": {"tp": 29, "fp": 115, "fn": 13, "tn": 273}, "recall": 0.6904761904761905, "precision": 0.2013888888888889, "f_measure": 0.31182795698924737, "accuracy": 0.7023255813953488}, "high_quantile": 0.75}, "format_findings": ["格式之間的相對瀏覽有顯著差異（Kruskal-Wallis，p \u003c 0.001）：「圖片」的中位數是「純文字／連結」的 2.6 倍。", "「圖片」高於「純文字／連結」（校正後 p \u003c 0.001）：各抽一則，前者較高的機率是 83%。", "「圖片」高於「影片」（校正後 p \u003c 0.001）：各抽一則，前者較高的機率是 77%。"], "topic_findings": ["題材之間的相對瀏覽有顯著差異（Kruskal-Wallis，p \u003c 0.001）。", "顯著高於其他題材：記憶體。", "顯著低於其他題材：政策與地緣、未歸類、消費電子與顯示。"], "within_findings": ["在同一題材內比較「純文字／連結」與「圖片」（7 個題材的貼文數足夠）：7 個題材「圖片」顯著較高，0 個題材「純文字／連結」顯著較高，0 個題材差異不顯著。", "格式的差異在多數題材內都成立，不是題材組成不同造成的。"], "hide_er": true}], "topic_names": ["記憶體", "先進封裝與矽光子", "晶圓代工與設備", "AI 晶片與伺服器", "功率、車用與被動元件", "消費電子與顯示", "政策與地緣", "未歸類"], "settings": {"settle_days": 7, "min_cell": 10, "min_within": 15, "alpha": 0.05}, "sources": [{"platform": "News X", "account": "@NEWS2082680", "kind": "逐則貼文（公開數字）", "files": ["NEWS2082680_X_post_performance_2026-12-18.xlsx"], "rows": 1518, "skipped": 0, "unit": "則", "from": "2025-11-26", "to": "2026-12-18"}]};
+const DATA = {"edition": "public", "built_at": "2026-12-24 13:44", "quarters": [{"label": "25Q4", "snapshot": "2025-12-25"}, {"label": "26Q1", "snapshot": "2026-04-04"}, {"label": "26Q2", "snapshot": "2026-07-09"}, {"label": "26Q3", "snapshot": "2026-10-03"}, {"label": "26Q4", "snapshot": "2026-12-21"}, {"label": "27Q1", "snapshot": null}, {"label": "27Q2", "snapshot": null}, {"label": "27Q3", "snapshot": null}, {"label": "27Q4", "snapshot": null}], "latest_snapshot": {"label": "26Q4", "date": "2026-12-21"}, "platforms": [{"name": "News X"}, {"name": "Twitter En"}, {"name": "LinkedIn"}, {"name": "Twitter JP"}], "watch": [], "followers": {"News X": {"25Q4": 270.0, "26Q1": 1070.0, "26Q2": 2592.0, "26Q3": 3378.0, "26Q4": 4286.0}, "Twitter En": {"25Q4": 13507.0, "26Q1": 15615.0, "26Q2": 20688.0, "26Q3": 23202.0, "26Q4": 27007.0}, "LinkedIn": {"25Q4": 12641.0, "26Q1": 14609.0, "26Q2": 16322.0, "26Q3": 17939.0, "26Q4": 19990.0}, "Twitter JP": {"25Q4": 1731.0, "26Q2": 2389.0, "26Q4": 2470.0}}, "forecast": [{"platform": "News X", "n": 5, "horizon": "27Q4", "forecast": 8523.2, "methods": {"移動平均（n=2）": 0.5010073559352294, "指數平滑（α=0.5）": 0.5581126305562871, "線性趨勢": 0.13765618591484538}, "gapless": true, "slope": 1034.0, "r2": 0.9878097851667365, "p": 0.0005733260370924998}, {"platform": "Twitter En", "n": 5, "horizon": "27Q4", "forecast": 40756.0, "methods": {"移動平均（n=2）": 0.23375670482634395, "指數平滑（α=0.5）": 0.26023348359560655, "線性趨勢": 0.058786865093759216}, "gapless": true, "slope": 3458.7, "r2": 0.9869208513745821, "p": 0.0006373394441503259}, {"platform": "LinkedIn", "n": 5, "horizon": "27Q4", "forecast": 27117.0, "methods": {"移動平均（n=2）": 0.14872252219224955, "指數平滑（α=0.5）": 0.1691077364003347, "線性趨勢": 0.013660459618985307}, "gapless": true, "slope": 1802.8, "r2": 0.9984704337915438, "p": 2.540040766983643e-05}, {"platform": "Twitter JP", "n": 3, "horizon": "27Q4", "forecast": 3305.1666666666665, "methods": null, "gapless": false, "slope": 184.75, "r2": 0.8311112711866127, "p": 0.2696133467557648}], "forecast_settings": {"ma_window": 2, "es_alpha": 0.5}, "scorecard": [{"perspective": "財務", "kind": "落後", "kpi": "導流與商業效益", "definition": "連結點擊數（把人帶回官網的量）", "criterion": true, "values": []}, {"perspective": "顧客", "kind": "領先", "kpi": "受眾成長", "definition": "追蹤數成長率（26Q4 對 26Q2）", "criterion": true, "values": ["News X +65.4%", "Twitter En +30.5%", "LinkedIn +22.5%", "Twitter JP +3.4%"]}, {"perspective": "顧客", "kind": "領先", "kpi": "互動表現", "definition": "互動率＝公開互動 ÷ 曝光", "criterion": true, "values": []}, {"perspective": "內部流程", "kind": "領先", "kpi": "投入成本", "definition": "每週投入時數（越低越好）", "criterion": true, "values": []}, {"perspective": "內部流程", "kind": "領先", "kpi": "圖片貼文占比", "definition": "配圖貼文 ÷ 全部貼文（檢定顯示格式有鑑別力）", "criterion": false, "values": ["News X 41%（583 / 1431 則）"]}, {"perspective": "學習與成長", "kind": "領先", "kpi": "策略契合度", "definition": "1–5 分，與主管討論後的共識", "criterion": true, "values": []}, {"perspective": "學習與成長", "kind": "領先", "kpi": "選題與分發準則的驗證", "definition": "每季用檢定檢視一次題材與格式的成效，據以修訂準則", "criterion": false, "values": ["已用 News X 1431 則貼文驗證 1 次"]}], "decisions": [{"decision": "重點貼文要不要配圖", "method": "卡方檢定、先 F 再 T", "evidence": "進入高成效的比例：圖片 52.7%、影片 15.0%、純文字／連結 5.6%（卡方 p \u003c 0.001）。", "status": "現在可以做", "next": "重點題材優先配圖；2027 年刻意讓同類題材用不同格式發，確認是不是圖片本身的效果。"}, {"decision": "哪些題材多做、哪些少做或換包裝", "method": "卡方檢定", "evidence": "進入高成效的比例：記憶體 37.4%、晶圓代工與設備 26.8%、AI 晶片與伺服器 21.3%；最低是未歸類 8.5%（卡方 p \u003c 0.001）。題材是關鍵字自動歸類，屬粗略分類。", "status": "現在可以做", "next": "高成效比例高的題材排進固定欄位；偏低的題材改用圖表或換切角再觀察一季。"}, {"decision": "發文時段怎麼排", "method": "卡方檢定", "evidence": "進入高成效的比例：上午（6–11 時） 29.6%、下午（12–17 時） 26.3%、晚上與凌晨（18–5 時） 9.3%（卡方 p \u003c 0.001）。", "status": "初步，待補資料", "next": "重點貼文排在表現較好的時段；時段可能和題材、格式綁在一起，先小範圍試。"}, {"decision": "要不要依星期幾排程", "method": "卡方檢定", "evidence": "星期幾和是否高成效無關（卡方 p = 0.319）。", "status": "現在可以做", "next": "不必依星期幾排程，這個變數不用列入 KPI。"}, {"decision": "發文前先估這則會不會是高成效貼文", "method": "邏輯斯迴歸（看測試集的 recall）", "evidence": "用格式與題材預測，測試集 430 則：recall 69%（真正的高成效貼文抓到的比例）、precision 20%（預測會紅的貼文裡真的紅的比例）。", "status": "初步，待補資料", "next": "可以當排程時的提醒，但誤報多；加入更多特徵（例如完整內文、是否附數據圖）再評估。"}], "content": [{"n": 1431, "n_total": 1518, "from": "2025-11-26", "to": "2026-12-11", "capture": "2026-12-18", "with_er": false, "format": {"groups": [{"name": "圖片", "n": 583, "median_views": 4433.0, "median_rel": 2.2793076317859953, "q1_rel": 1.1285204555670894, "q3_rel": 4.0488315709336415}, {"name": "影片", "n": 40, "median_views": 1915.5, "median_rel": 0.9511876982275009, "q1_rel": 0.7554321478574763, "q3_rel": 1.2857594672978199}, {"name": "純文字／連結", "n": 808, "median_views": 1813.0, "median_rel": 0.8935112600650807, "q1_rel": 0.7973400258756387, "q3_rel": 1.0172745715676088}], "kw_rel": {"h": 451.287621821694, "df": 2, "p": 1.0095737404079082e-98, "epsilon2": 0.31558574952566015, "n": 1431, "groups": ["純文字／連結", "圖片", "影片"], "significant": true}, "pairs_rel": [{"a": "純文字／連結", "b": "圖片", "p": 9.343169613356927e-100, "p_adj": 2.802950884007078e-99, "superiority": 0.1673042304230423, "n_a": 808, "n_b": 583, "significant": true}, {"a": "純文字／連結", "b": "影片", "p": 0.43948407643254467, "p_adj": 0.43948407643254467, "superiority": 0.46381497524752474, "n_a": 808, "n_b": 40, "significant": false}, {"a": "圖片", "b": "影片", "p": 1.3033925855614774e-08, "p_adj": 2.606785171122955e-08, "superiority": 0.7685034305317324, "n_a": 583, "n_b": 40, "significant": true}]}, "top_posts": [{"posted": "2026-11-12", "text": "#NVIDIA’s board is working with an outside firm to find Jensen Huang’s…", "url": "https://x.com/NEWS2082680/status/2120765031965180117", "views": 181015, "rel_views": 85.38443396226415, "topic": "AI 晶片與伺服器", "format": "圖片"}, {"posted": "2026-09-10", "text": "📉 Murata MLCC cuts hit 9 series, incl. automotive. Fukui Murata, FY20…", "url": "https://x.com/NEWS2082680/status/2097912957607014432", "views": 138631, "rel_views": 71.27557840616967, "topic": "功率、車用與被動元件", "format": "圖片"}, {"posted": "2025-12-05", "text": "📈 Memory crunch alert! #Dell reportedly to hike prices 15-20% as soon…", "url": "https://x.com/NEWS2082680/status/1996855725537284274", "views": 86726, "rel_views": 69.32533972821743, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-04-16", "text": "🚀 #TSMC sees margins pushing even higher in 2Q26, set to hit another…", "url": "https://x.com/NEWS2082680/status/2044671970143621603", "views": 81050, "rel_views": 42.016588906169, "topic": "晶圓代工與設備", "format": "圖片"}, {"posted": "2026-02-09", "text": "📢 #Samsung bounces back! Reportedly first to ship #HBM4 post-Lunar Ne…", "url": "https://x.com/NEWS2082680/status/2020710122608271764", "views": 63458, "rel_views": 38.81223241590214, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-01-12", "text": "📈 Memory price surge hits downstream! #Powertech, #Micron’s key OSAT…", "url": "https://x.com/NEWS2082680/status/2010554509773463747", "views": 62713, "rel_views": 49.34146341463415, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-05-15", "text": "🚨 Japan’s power semiconductor integration still a long way to go? #Ro…", "url": "https://x.com/NEWS2082680/status/2055091824260468812", "views": 54213, "rel_views": 23.767207365190707, "topic": "功率、車用與被動元件", "format": "圖片"}, {"posted": "2026-06-25", "text": "🚀 Memory giants are banking on long-term customer demand. #Micron say…", "url": "https://x.com/NEWS2082680/status/2070070210078605421", "views": 53057, "rel_views": 21.60301302931596, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-04-09", "text": "🤝 Memory–big tech collaboration is entering a new phase. Following Mi…", "url": "https://x.com/NEWS2082680/status/2042090949652967800", "views": 51342, "rel_views": 26.615863141524105, "topic": "記憶體", "format": "圖片"}, {"posted": "2026-08-31", "text": "📈 #CXMT’s first post-IPO earnings show a sharp turnaround: tight DRAM…", "url": "https://x.com/NEWS2082680/status/2094274094590251413", "views": 50734, "rel_views": 24.234057797946022, "topic": "記憶體", "format": "圖片"}], "topic": {"groups": [{"name": "記憶體", "n": 414, "median_views": 2499.5, "median_rel": 1.2655908037918737, "q1_rel": 0.9380084452686123, "q3_rel": 3.6498494817421143}, {"name": "晶圓代工與設備", "n": 287, "median_views": 2129.0, "median_rel": 1.0201918223119637, "q1_rel": 0.8487423674180729, "q3_rel": 2.3263130713748255}, {"name": "AI 晶片與伺服器", "n": 272, "median_views": 2004.0, "median_rel": 0.973758374634618, "q1_rel": 0.8223527740909069, "q3_rel": 1.8841613294097284}, {"name": "先進封裝與矽光子", "n": 109, "median_views": 2040.0, "median_rel": 0.9590461378952825, "q1_rel": 0.8426080726056843, "q3_rel": 1.5207654723127035}, {"name": "功率、車用與被動元件", "n": 60, "median_views": 1864.5, "median_rel": 0.9095348989987985, "q1_rel": 0.8101849012994977, "q3_rel": 1.1925541814105718}, {"name": "未歸類", "n": 82, "median_views": 1787.0, "median_rel": 0.889240506329114, "q1_rel": 0.7407015718982976, "q3_rel": 1.0668672639422552}, {"name": "政策與地緣", "n": 125, "median_views": 1833.0, "median_rel": 0.8889419632194889, "q1_rel": 0.771382893685052, "q3_rel": 1.1366720516962843}, {"name": "消費電子與顯示", "n": 82, "median_views": 1803.0, "median_rel": 0.861319250489488, "q1_rel": 0.7398474360387188, "q3_rel": 1.0724444633069798}], "kw_rel": {"h": 129.245858358514, "df": 7, "p": 9.033816770979247e-25, "epsilon2": 0.09038171913182796, "n": 1431, "groups": ["記憶體", "晶圓代工與設備", "AI 晶片與伺服器", "政策與地緣", "先進封裝與矽光子", "未歸類", "消費電子與顯示", "功率、車用與被動元件"], "significant": true}, "rest_rel": [{"name": "記憶體", "p": 1.2343381476195941e-21, "p_adj": 9.874705180956753e-21, "superiority": 0.6608643400358163, "significant": true}, {"name": "晶圓代工與設備", "p": 0.2325254137245107, "p_adj": 0.4650508274490214, "superiority": 0.5227622986769328, "significant": false}, {"name": "AI 晶片與伺服器", "p": 0.03154854591384065, "p_adj": 0.11162078787340704, "superiority": 0.4581662690960767, "significant": false}, {"name": "政策與地緣", "p": 4.611928624913037e-06, "p_adj": 3.2283500374391256e-05, "superiority": 0.3761225114854518, "significant": true}, {"name": "先進封裝與矽光子", "p": 0.37503782704628735, "p_adj": 0.4650508274490214, "superiority": 0.47446876431317575, "significant": false}, {"name": "未歸類", "p": 4.8319183827984084e-06, "p_adj": 3.2283500374391256e-05, "superiority": 0.34983004574300747, "significant": true}, {"name": "消費電子與顯示", "p": 5.7731604114281915e-05, "p_adj": 0.00028865802057140955, "superiority": 0.3678967256685169, "significant": true}, {"name": "功率、車用與被動元件", "p": 0.02790519696835176, "p_adj": 0.11162078787340704, "superiority": 0.4162533430585947, "significant": false}]}, "cross": {"topics": ["記憶體", "晶圓代工與設備", "AI 晶片與伺服器", "政策與地緣", "先進封裝與矽光子", "未歸類", "消費電子與顯示", "功率、車用與被動元件"], "formats": ["純文字／連結", "圖片", "影片"], "cells": [{"topic": "記憶體", "format": "純文字／連結", "n": 209, "median_rel": 0.9516709511568123}, {"topic": "記憶體", "format": "圖片", "n": 198, "median_rel": 3.4235819836491395}, {"topic": "記憶體", "format": "影片", "n": 7, "median_rel": null}, {"topic": "晶圓代工與設備", "format": "純文字／連結", "n": 148, "median_rel": 0.8754536942224049}, {"topic": "晶圓代工與設備", "format": "圖片", "n": 130, "median_rel": 2.2465371411185857}, {"topic": "晶圓代工與設備", "format": "影片", "n": 9, "median_rel": null}, {"topic": "AI 晶片與伺服器", "format": "純文字／連結", "n": 128, "median_rel": 0.8727990621256472}, {"topic": "AI 晶片與伺服器", "format": "圖片", "n": 130, "median_rel": 1.5826043222483008}, {"topic": "AI 晶片與伺服器", "format": "影片", "n": 14, "median_rel": 0.8816037735849056}, {"topic": "政策與地緣", "format": "純文字／連結", "n": 96, "median_rel": 0.8543026166528417}, {"topic": "政策與地緣", "format": "圖片", "n": 29, "median_rel": 1.7449725776965266}, {"topic": "政策與地緣", "format": "影片", "n": 0, "median_rel": null}, {"topic": "先進封裝與矽光子", "format": "純文字／連結", "n": 68, "median_rel": 0.9025943396226415}, {"topic": "先進封裝與矽光子", "format": "圖片", "n": 38, "median_rel": 2.069499312039973}, {"topic": "先進封裝與矽光子", "format": "影片", "n": 3, "median_rel": null}, {"topic": "未歸類", "format": "純文字／連結", "n": 52, "median_rel": 0.8451177603374229}, {"topic": "未歸類", "format": "圖片", "n": 26, "median_rel": 1.0956507814806702}, {"topic": "未歸類", "format": "影片", "n": 4, "median_rel": null}, {"topic": "消費電子與顯示", "format": "純文字／連結", "n": 63, "median_rel": 0.8344877000238834}, {"topic": "消費電子與顯示", "format": "圖片", "n": 19, "median_rel": 2.041566746602718}, {"topic": "消費電子與顯示", "format": "影片", "n": 0, "median_rel": null}, {"topic": "功率、車用與被動元件", "format": "純文字／連結", "n": 44, "median_rel": 0.9006114234805149}, {"topic": "功率、車用與被動元件", "format": "圖片", "n": 13, "median_rel": 1.1408339889850512}, {"topic": "功率、車用與被動元件", "format": "影片", "n": 3, "median_rel": null}]}, "within": {"a": "純文字／連結", "b": "圖片", "rows": [{"topic": "記憶體", "n_a": 209, "n_b": 198, "median_a": 0.9516709511568123, "median_b": 3.4235819836491395, "superiority": 0.09844860084094534, "p": 1.381195086337984e-44, "p_adj": 9.668365604365888e-44, "significant": true}, {"topic": "晶圓代工與設備", "n_a": 148, "n_b": 130, "median_a": 0.8754536942224049, "median_b": 2.2465371411185857, "superiority": 0.14207380457380459, "p": 7.36953310103944e-25, "p_adj": 4.421719860623664e-24, "significant": true}, {"topic": "AI 晶片與伺服器", "n_a": 128, "n_b": 130, "median_a": 0.8727990621256472, "median_b": 1.5826043222483008, "superiority": 0.19501201923076922, "p": 2.5062651467174727e-17, "p_adj": 1.2531325733587363e-16, "significant": true}, {"topic": "政策與地緣", "n_a": 96, "n_b": 29, "median_a": 0.8543026166528417, "median_b": 1.7449725776965266, "superiority": 0.23204022988505746, "p": 1.2986828402766327e-05, "p_adj": 3.896048520829898e-05, "significant": true}, {"topic": "先進封裝與矽光子", "n_a": 68, "n_b": 38, "median_a": 0.9025943396226415, "median_b": 2.069499312039973, "superiority": 0.21768575851393188, "p": 1.5657802278227842e-06, "p_adj": 6.263120911291137e-06, "significant": true}, {"topic": "未歸類", "n_a": 52, "n_b": 26, "median_a": 0.8451177603374229, "median_b": 1.0956507814806702, "superiority": 0.3010355029585799, "p": 0.004427390240669334, "p_adj": 0.004427390240669334, "significant": true}, {"topic": "消費電子與顯示", "n_a": 63, "n_b": 19, "median_a": 0.8344877000238834, "median_b": 2.041566746602718, "superiority": 0.24477861319966582, "p": 0.0008022927837599521, "p_adj": 0.0016045855675199043, "significant": true}]}, "other_share": 0.0573025856044724, "platform": "News X", "account": "@NEWS2082680", "kinds": ["貼文"], "course": {"kpi": {"threshold": 2.1113485737259685, "high_share": 0.2501747030048917, "variables": [{"name": "格式", "categories": [{"name": "圖片", "n": 583, "high": 307, "share": 0.5265866209262435}, {"name": "影片", "n": 40, "high": 6, "share": 0.15}, {"name": "純文字／連結", "n": 808, "high": 45, "share": 0.055693069306930694}], "test": {"chi2": 402.50981075070627, "df": 2, "p": 3.945528088682327e-88, "min_expected": 10.006988120195667}, "is_kpi": true}, {"name": "題材", "categories": [{"name": "記憶體", "n": 414, "high": 155, "share": 0.3743961352657005}, {"name": "晶圓代工與設備", "n": 287, "high": 77, "share": 0.2682926829268293}, {"name": "AI 晶片與伺服器", "n": 272, "high": 58, "share": 0.21323529411764705}, {"name": "先進封裝與矽光子", "n": 109, "high": 23, "share": 0.21100917431192662}, {"name": "消費電子與顯示", "n": 82, "high": 13, "share": 0.15853658536585366}, {"name": "功率、車用與被動元件", "n": 60, "high": 9, "share": 0.15}, {"name": "政策與地緣", "n": 125, "high": 16, "share": 0.128}, {"name": "未歸類", "n": 82, "high": 7, "share": 0.08536585365853659}], "test": {"chi2": 66.12807552381489, "df": 7, "p": 8.919549183367556e-12, "min_expected": 15.0104821802935}, "is_kpi": true}, {"name": "發文時段", "categories": [{"name": "上午（6–11 時）", "n": 550, "high": 163, "share": 0.2963636363636364}, {"name": "下午（12–17 時）", "n": 665, "high": 175, "share": 0.2631578947368421}, {"name": "晚上與凌晨（18–5 時）", "n": 216, "high": 20, "share": 0.09259259259259259}], "test": {"chi2": 35.44595896746858, "df": 2, "p": 2.009128930477001e-08, "min_expected": 54.0377358490566}, "is_kpi": true}, {"name": "星期", "categories": [{"name": "週一", "n": 262, "high": 78, "share": 0.29770992366412213}, {"name": "週三", "n": 275, "high": 69, "share": 0.2509090909090909}, {"name": "週二", "n": 297, "high": 73, "share": 0.24579124579124578}, {"name": "週四", "n": 302, "high": 73, "share": 0.24172185430463577}, {"name": "週五", "n": 266, "high": 61, "share": 0.22932330827067668}, {"name": "週末", "n": 29, "high": 4, "share": 0.13793103448275862}], "test": {"chi2": 5.866387378755246, "df": 5, "p": 0.319437912733203, "min_expected": 7.255066387141859}, "is_kpi": false}]}, "two_group": {"a": "圖片", "b": "純文字／連結", "metrics": [{"metric": "相對瀏覽", "n_a": 583, "n_b": 808, "var": {"ratio": 33.15598360680587, "f": 33.15598360680587, "df1": 582, "df2": 807, "p": 0.0, "equal_var": false}, "t": {"mean_a": 4.226990002605929, "mean_b": 1.1532384396355673, "diff": 3.0737515629703616, "t": 9.976621598823224, "df": 607.3989337134832, "p": 8.252917111977409e-22, "ci_low": 2.468689943024123, "ci_high": 3.6788131829166, "equal_var": false, "significant": true}, "is_kpi": true}]}, "logit": {"threshold": 2.686850152905199, "n_train": 1001, "n_test": 430, "train_to": "2026-10-05", "baseline": {"format": "純文字／連結", "topic": "未歸類"}, "converged": true, "coefficients": [{"name": "截距", "beta": -3.6144871442548268, "p": 1.2076277524304564e-13, "significant": true}, {"name": "格式：圖片", "beta": 3.1660882062566325, "p": 1.2572640572430954e-53, "significant": true}, {"name": "題材：AI 晶片與伺服器", "beta": 0.286228083324407, "p": 0.584466746081544, "significant": false}, {"name": "題材：先進封裝與矽光子", "beta": 0.56981435457417, "p": 0.3255498836807088, "significant": false}, {"name": "題材：功率、車用與被動元件", "beta": 0.7153327854766084, "p": 0.30720718656964396, "significant": false}, {"name": "題材：政策與地緣", "beta": 0.5844629250590068, "p": 0.32489126088268117, "significant": false}, {"name": "題材：晶圓代工與設備", "beta": 0.668882337137948, "p": 0.18222011029658158, "significant": false}, {"name": "題材：消費電子與顯示", "beta": 0.49892172079409375, "p": 0.4282719613464234, "significant": false}, {"name": "題材：記憶體", "beta": 1.486299169794224, "p": 0.0022605494645235313, "significant": true}], "confusion": {"tp": 29, "fp": 115, "fn": 13, "tn": 273}, "recall": 0.6904761904761905, "precision": 0.2013888888888889, "f_measure": 0.31182795698924737, "accuracy": 0.7023255813953488}, "high_quantile": 0.75}, "format_findings": ["格式之間的相對瀏覽有顯著差異（Kruskal-Wallis，p \u003c 0.001）：「圖片」的中位數是「純文字／連結」的 2.6 倍。", "「圖片」高於「純文字／連結」（校正後 p \u003c 0.001）：各抽一則，前者較高的機率是 83%。", "「圖片」高於「影片」（校正後 p \u003c 0.001）：各抽一則，前者較高的機率是 77%。"], "topic_findings": ["題材之間的相對瀏覽有顯著差異（Kruskal-Wallis，p \u003c 0.001）。", "顯著高於其他題材：記憶體。", "顯著低於其他題材：政策與地緣、未歸類、消費電子與顯示。"], "within_findings": ["在同一題材內比較「純文字／連結」與「圖片」（7 個題材的貼文數足夠）：7 個題材「圖片」顯著較高，0 個題材「純文字／連結」顯著較高，0 個題材差異不顯著。", "格式的差異在多數題材內都成立，不是題材組成不同造成的。"], "hide_er": true}], "topic_names": ["記憶體", "先進封裝與矽光子", "晶圓代工與設備", "AI 晶片與伺服器", "功率、車用與被動元件", "消費電子與顯示", "政策與地緣", "未歸類"], "settings": {"settle_days": 7, "min_cell": 10, "min_within": 15, "alpha": 0.05}, "sources": [{"platform": "News X", "account": "@NEWS2082680", "kind": "逐則貼文（公開數字）", "files": ["NEWS2082680_X_post_performance_2026-12-18.xlsx"], "rows": 1518, "skipped": 0, "unit": "則", "from": "2025-11-26", "to": "2026-12-18"}]};
 (function () {
   "use strict";
   const NS = "http://www.w3.org/2000/svg";
@@ -208,56 +215,72 @@ const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [
   }
   function chart(opts) {
     const { title, sub, labels, values, kind, valueFmt, axisFmt, tipLabels } = opts;
-    const W = 440, H = 214, M = { l: 48, r: kind === "line" ? 62 : 12, t: 14, b: 26 };
-    const n = labels.length, band = (W - M.l - M.r) / Math.max(1, kind === "line" ? n - 1 : n);
-    const x = i => kind === "line" ? M.l + (n === 1 ? 0 : i * band) : M.l + (i + 0.5) * band;
+    const FS = 24, CH = 14.5, H = 360;          // 座標文字大小、每個半形字的概略寬度、圖高（px）
+    const textWidth = t => [...String(t)].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? FS : CH), 0);
+    const n = labels.length;
     const pts = values.map((v, i) => ({ v, i })).filter(d => d.v != null);
     const fig = el("figure", "card");
     fig.append(el("figcaption", null, title), el("div", "figsub", sub));
     if (!pts.length) { fig.append(el("p", "muted", "尚無資料")); return fig; }
-    const { top, step } = niceTop(Math.max(...pts.map(d => d.v)));
-    const y = v => M.t + (H - M.t - M.b) * (1 - v / top);
+    const holder = el("div", "plot"), tip = el("div", "tip"), tk = el("div", "k"), tv = el("div", "v");
+    tip.append(tk, tv); fig.append(holder, tip);
     const last = pts[pts.length - 1];
-    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${title}，${sub}，最新 ${labels[last.i]} 為 ${valueFmt(last.v)}` });
-    for (let g = 0; g <= top + step * 1e-6; g += step) {
-      svg.append(sv("line", { x1: M.l, x2: W - M.r, y1: y(g), y2: y(g), stroke: g === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
-      const t = sv("text", { x: M.l - 8, y: y(g) + 4, "text-anchor": "end" }); t.textContent = axisFmt(g); svg.append(t);
-    }
-    const skip = Math.ceil(n / 7);
-    labels.forEach((lab, i) => { if (i % skip && i !== n - 1) return; if (i === n - 1 && (n - 1) % skip && skip > 1 && kind !== "line") return;
-      const t = sv("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); t.textContent = lab; svg.append(t); });
-    const marks = [];
-    if (kind === "line") {
-      const path = pts.map((d, k) => (k ? "L" : "M") + x(d.i) + " " + y(d.v)).join(" ");
-      if (pts.length > 1) {
-        svg.append(sv("path", { d: path + ` L${x(last.i)} ${y(0)} L${x(pts[0].i)} ${y(0)} Z`, fill: "var(--series-1)", opacity: 0.10 }));
-        svg.append(sv("path", { d: path, fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "miter", "stroke-linecap": "butt" }));
+    const { top, step } = niceTop(Math.max(...pts.map(d => d.v)));
+    const ticks = []; for (let g = 0; g <= top + step * 1e-6; g += step) ticks.push(g);
+    let drawnWidth = 0;
+    function draw() {
+      const W = Math.max(380, Math.floor(holder.clientWidth));
+      if (W === drawnWidth) return;
+      drawnWidth = W;
+      const M = { l: Math.max(...ticks.map(g => textWidth(axisFmt(g)))) + 18, r: kind === "line" ? textWidth(valueFmt(last.v)) + 30 : 14, t: 22, b: FS + 24 };
+      const band = (W - M.l - M.r) / Math.max(1, kind === "line" ? n - 1 : n);
+      const x = i => kind === "line" ? M.l + (n === 1 ? 0 : i * band) : M.l + (i + 0.5) * band;
+      const y = v => M.t + (H - M.t - M.b) * (1 - v / top);
+      const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${title}，${sub}，最新 ${labels[last.i]} 為 ${valueFmt(last.v)}` });
+      ticks.forEach(g => {
+        svg.append(sv("line", { x1: M.l, x2: W - M.r, y1: y(g), y2: y(g), stroke: g === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+        const t = sv("text", { x: M.l - 12, y: y(g) + FS * 0.35, "text-anchor": "end" }); t.textContent = axisFmt(g); svg.append(t);
+      });
+      // 橫軸標籤：依實際寬度決定隔幾個顯示一個，避免重疊
+      const skip = Math.max(1, Math.ceil((Math.max(...labels.map(textWidth)) + 22) / band));
+      labels.forEach((lab, i) => { if (i % skip) return;
+        const t = sv("text", { x: x(i), y: H - 12, "text-anchor": "middle" }); t.textContent = lab; svg.append(t); });
+      const marks = [];
+      if (kind === "line") {
+        const path = pts.map((d, k) => (k ? "L" : "M") + x(d.i) + " " + y(d.v)).join(" ");
+        if (pts.length > 1) {
+          svg.append(sv("path", { d: path + ` L${x(last.i)} ${y(0)} L${x(pts[0].i)} ${y(0)} Z`, fill: "var(--series-1)", opacity: 0.10 }));
+          svg.append(sv("path", { d: path, fill: "none", stroke: "var(--series-1)", "stroke-width": 3, "stroke-linejoin": "miter", "stroke-linecap": "butt" }));
+        }
+        pts.forEach(d => svg.append(sv("circle", { cx: x(d.i), cy: y(d.v), r: 6, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 3 })));
+        const lab = sv("text", { x: x(last.i) + 14, y: y(last.v) + FS * 0.35, class: "endlabel" }); lab.textContent = valueFmt(last.v); svg.append(lab);
+      } else {
+        const bw = Math.max(4, Math.min(56, band - 6));
+        pts.forEach(d => { const r = sv("rect", { x: x(d.i) - bw / 2, y: y(d.v), width: bw, height: Math.max(0, y(0) - y(d.v)), fill: "var(--series-1)" }); marks[d.i] = r; svg.append(r); });
       }
-      pts.forEach(d => svg.append(sv("circle", { cx: x(d.i), cy: y(d.v), r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 })));
-      const lab = sv("text", { x: x(last.i) + 9, y: y(last.v) + 4, class: "endlabel" }); lab.textContent = valueFmt(last.v); svg.append(lab);
-    } else {
-      const bw = Math.min(24, band - 2);
-      pts.forEach(d => { const r = sv("rect", { x: x(d.i) - bw / 2, y: y(d.v), width: bw, height: Math.max(0, y(0) - y(d.v)), fill: "var(--series-1)" }); marks[d.i] = r; svg.append(r); });
+      const hair = sv("line", { y1: M.t, y2: y(0), stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }); svg.append(hair);
+      const hit = sv("rect", { x: M.l - 10, y: 0, width: W - M.l - M.r + 20, height: H, fill: "transparent" }); svg.append(hit);
+      let active = -1;
+      hit.addEventListener("pointermove", ev => {
+        const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+        let i = kind === "line" ? Math.round((px - M.l) / band) : Math.floor((px - M.l) / band);
+        i = Math.max(0, Math.min(n - 1, i));
+        if (kind === "line") { hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("visibility", "visible"); }
+        else if (i !== active) { marks.forEach((m, k) => { if (m) m.setAttribute("opacity", k === i ? 1 : 0.45); }); active = i; }
+        tk.textContent = tipLabels ? tipLabels[i] : labels[i];
+        tv.textContent = values[i] == null ? "無資料" : valueFmt(values[i]);
+        tip.style.display = "block";
+        const fr = fig.getBoundingClientRect();
+        let left = ev.clientX - fr.left + 16; if (left + tip.offsetWidth > fr.width - 8) left = ev.clientX - fr.left - tip.offsetWidth - 16;
+        tip.style.left = Math.max(4, left) + "px"; tip.style.top = Math.max(4, ev.clientY - fr.top - 96) + "px";
+      });
+      hit.addEventListener("pointerleave", () => { tip.style.display = "none"; hair.setAttribute("visibility", "hidden"); marks.forEach(m => { if (m) m.removeAttribute("opacity"); }); active = -1; });
+      holder.replaceChildren(svg);
     }
-    const hair = sv("line", { y1: M.t, y2: y(0), stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }); svg.append(hair);
-    const hit = sv("rect", { x: M.l - 10, y: 0, width: W - M.l - M.r + 20, height: H, fill: "transparent" }); svg.append(hit);
-    const tip = el("div", "tip"), tk = el("div", "k"), tv = el("div", "v"); tip.append(tk, tv);
-    let active = -1;
-    hit.addEventListener("pointermove", ev => {
-      const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
-      let i = kind === "line" ? Math.round((px - M.l) / band) : Math.floor((px - M.l) / band);
-      i = Math.max(0, Math.min(n - 1, i));
-      if (kind === "line") { hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("visibility", "visible"); }
-      else if (i !== active) { if (marks[active]) marks[active].removeAttribute("opacity"); marks.forEach((m, k) => { if (m) m.setAttribute("opacity", k === i ? 1 : 0.45); }); active = i; }
-      tk.textContent = tipLabels ? tipLabels[i] : labels[i];
-      tv.textContent = values[i] == null ? "無資料" : valueFmt(values[i]);
-      tip.style.display = "block";
-      const fr = fig.getBoundingClientRect();
-      let left = ev.clientX - fr.left + 12; if (left + tip.offsetWidth > fr.width - 8) left = ev.clientX - fr.left - tip.offsetWidth - 12;
-      tip.style.left = Math.max(4, left) + "px"; tip.style.top = Math.max(4, ev.clientY - fr.top - 46) + "px";
-    });
-    hit.addEventListener("pointerleave", () => { tip.style.display = "none"; hair.setAttribute("visibility", "hidden"); marks.forEach(m => { if (m) m.removeAttribute("opacity"); }); active = -1; });
-    fig.append(svg, tip); return fig;
+    // 圖放進頁面、或視窗寬度改變時重畫；圖裡的字固定 24px，不跟著圖縮放
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(holder);
+    else { requestAnimationFrame(draw); addEventListener("resize", draw); }
+    return fig;
   }
 
   // ---------- shared lookups
@@ -276,8 +299,8 @@ const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [
 
   // ---------- balanced scorecard, strategy links, decisions
   (function () {
-    table($("bscTable"), ["構面", "KPI", { text: "領先／落後", cls: "l" }, { text: "怎麼量", cls: "l" }, { text: "目前數值", cls: "l" }, { text: "是否為 AHP 準則", cls: "l" }],
-      DATA.scorecard.map(r => [td(r.perspective), td(r.kpi, "l"), td(r.kind, "l"), td(r.definition, "l wrap"), td(r.values.length ? r.values.join("、") : "尚無資料", "l wrap" + (r.values.length ? "" : " muted")), td(r.criterion ? "是" : "否（輔助指標）", "l")]));
+    table($("bscTable"), ["構面", { text: "KPI", cls: "l" }, { text: "領先／落後", cls: "l" }, { text: "怎麼量", cls: "l" }, { text: "目前數值", cls: "l" }, { text: "AHP 準則", cls: "l" }],
+      DATA.scorecard.map(r => [td(r.perspective), td(r.kpi, "l"), td(r.kind, "l"), td(r.definition, "l wrap"), td(r.values.length ? r.values.join("、") : "尚無資料", "l wrap" + (r.values.length ? "" : " muted")), td(r.criterion ? "是" : "否", "l")]));
     
     const mark = { "現在可以做": "✓ ", "初步，待補資料": "△ ", "還不能做": "✕ " };
     table($("decisionTable"), [{ text: "要回答的問題", cls: "l" }, { text: "課堂方法", cls: "l" }, { text: "目前的證據", cls: "l" }, { text: "能不能決定", cls: "l" }, { text: "下一步", cls: "l" }],
@@ -330,14 +353,16 @@ const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [
     table($("followerTable"), ["季度", "快照日期", ...platforms], rows);
 
     const fc = DATA.forecast.filter(f => f.forecast != null);
-    if (!fc.length) { $("forecastTable").parentElement.remove(); $("forecastLede").textContent = "追蹤數不足三季，還無法預測。"; return; }
+    if (!fc.length) { $("forecastTable").parentElement.remove(); $("mapeHead").remove(); $("mapeTable").parentElement.remove(); $("forecastLede").textContent = "追蹤數不足三季，還無法預測。"; return; }
     const methods = [...new Set(fc.flatMap(f => f.methods ? Object.keys(f.methods) : []))];
-    $("forecastLede").textContent = `用各季追蹤數做線性趨勢，推到 ${fc[0].horizon}。右邊三欄是三種方法「只用過去預測下一季」的誤差（MAPE，越小越準），可以看出追蹤數一路成長時，移動平均與指數平滑會一直低估。每個平台最多只有 5 筆資料，推估僅供參考。`;
+    $("forecastLede").textContent = `用各季追蹤數做線性趨勢，推到 ${fc[0].horizon}。下方第二張表是三種方法「只用過去預測下一季」的誤差，可以看出追蹤數一路成長時，移動平均與指數平滑會一直低估。每個平台最多只有 5 筆資料，推估僅供參考。`;
     let targetHead = [], targetCells = () => [];
     
-    table($("forecastTable"), ["平台", "資料筆數", "每季增加", "R²", "p", `推估 ${fc[0].horizon}`, ...targetHead, ...methods.map(m => "MAPE " + m)],
-      fc.map(f => [td(f.platform), td(fmt(f.n)), td((f.slope >= 0 ? "+" : "−") + fmt(Math.abs(f.slope))), td(pct(f.r2, 1)), td(fmtP(f.p)), td(fmt(f.forecast)), ...targetCells(f),
-        ...methods.map(m => td(f.methods && f.methods[m] != null ? pct(f.methods[m], 1) : dash))]));
+    table($("forecastTable"), ["平台", "資料筆數", "每季增加", "R²", "p", `推估 ${fc[0].horizon}`, ...targetHead],
+      fc.map(f => [td(f.platform), td(fmt(f.n)), td((f.slope >= 0 ? "+" : "−") + fmt(Math.abs(f.slope))), td(pct(f.r2, 1)), td(fmtP(f.p)), td(fmt(f.forecast)), ...targetCells(f)]));
+    const withMethods = fc.filter(f => f.methods);
+    if (withMethods.length) table($("mapeTable"), ["平台", ...methods], withMethods.map(f => [td(f.platform), ...methods.map(m => td(f.methods[m] != null ? pct(f.methods[m], 1) : dash))]));
+    else { $("mapeHead").remove(); $("mapeTable").parentElement.remove(); }
   })();
 
 
@@ -367,7 +392,7 @@ const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [
       const c = b.course, k = c.kpi;
       host.append(el("h3", null, "照課程方法挑 KPI（一）：類別型變數用卡方檢定"));
       host.append(el("p", "small", `先把貼文分成「高成效」（相對瀏覽排在前 ${pct(1 - c.high_quantile, 0)}，也就是 ${times(k.threshold)} 以上）和其他，再看每個類別型變數和「是否高成效」有沒有關係。p 小於 5% 代表有關，這個變數有鑑別力，可以當 KPI；否則可以拿掉。`));
-      const grid = el("section", "grid cols-2");
+      const grid = el("section", "grid cols-wide");
       k.variables.forEach(v => {
         const card = el("div", "card tablewrap"), t = el("table"); card.append(t);
         const maxShare = Math.max(...v.categories.map(x => x.share));
@@ -383,8 +408,8 @@ const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [
         const w = el("div", "card tablewrap"), t = el("table"); w.append(t);
         const num = (m, v) => m.metric === "互動率" ? pct(v, 2) : times(v);
         table(t, ["指標", `${g.a} 平均`, `${g.b} 平均`, "變異數比（F）", "F 檢定 p", { text: "採用的 t 檢定", cls: "l" }, "t 檢定 p", "平均差的 95% 信賴區間", { text: "結論", cls: "l" }],
-          g.metrics.map(m => [td(m.metric), td(num(m, m.t.mean_a)), td(num(m, m.t.mean_b)), td(m.var.ratio.toFixed(2)), td(fmtP(m.var.p)), td(m.var.equal_var ? "假設變異數相等" : "假設變異數不相等", "l"), td(fmtP(m.t.p)),
-            td(num(m, m.t.ci_low) + " ～ " + num(m, m.t.ci_high)), td(m.is_kpi ? "兩群平均不同" : "兩群分不開", "l")]));
+          g.metrics.map(m => [td(m.metric), td(num(m, m.t.mean_a)), td(num(m, m.t.mean_b)), td(m.var.ratio.toFixed(2)), td(fmtP(m.var.p)), td(m.var.equal_var ? "假設變異數相等" : "假設變異數不相等", "l wrapS"), td(fmtP(m.t.p)),
+            td(num(m, m.t.ci_low) + " ～ " + num(m, m.t.ci_high)), td(m.is_kpi ? "兩群平均不同" : "兩群分不開", "l wrapS")]));
         host.append(w);
         host.append(el("p", "small", `則數：${g.a} ${fmt(g.metrics[0].n_a)} 則、${g.b} ${fmt(g.metrics[0].n_b)} 則。t 檢定比的是平均，容易被極端值影響；請對照下方的補充檢定一起看。`));
         const erT = g.metrics.find(m => m.metric === "互動率"), erRank = b.format.kw_er;
@@ -463,7 +488,7 @@ const DATA = {"edition": "public", "built_at": "2026-12-24 13:35", "quarters": [
   // ---------- gaps, sources, method
   
   table($("sourceTable"), ["平台", { text: "資料種類", cls: "l" }, { text: "檔案", cls: "l" }, "筆數", "涵蓋期間", "略過的列"],
-    DATA.sources.map(s => [td(s.platform + (s.account ? " " + s.account : "")), td(s.kind, "l"), td(s.files.join("、"), "l wrap"), td(`${fmt(s.rows)} ${s.unit}`), td(`${day(s.from)} – ${day(s.to)}`), td(fmt(s.skipped))]));
+    DATA.sources.map(s => [td(s.platform + (s.account ? " " + s.account : "")), td(s.kind, "l wrapS"), td(s.files.join("、"), "l wrap"), td(`${fmt(s.rows)} ${s.unit}`), td(`${day(s.from)} – ${day(s.to)}`, "wrapS"), td(fmt(s.skipped))]));
   let notes = [
     "追蹤數是各平台公開顯示的數字，取自每季快照日當天。",
     "貼文的瀏覽數是擷取當下貼文上公開顯示的累計值，會隨時間繼續增加。",
